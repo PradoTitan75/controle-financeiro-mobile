@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>Cadastro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crie seu cadastro</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Nome:</ion-label>
+        <ion-input placeholder="Digite seu nome" [(ngModel)]="usuario.nome"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Tipo:</ion-label>
+        <ion-select placeholder="Selecione o tipo" [(ngModel)]="usuario.tipo">
+          <ion-select-option value="Cliente">Cliente</ion-select-option>
+          <ion-select-option value="Fornecedor">Fornecedor</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Endereço:</ion-label>
+        <ion-input placeholder="Informe seu endereço" [(ngModel)]="usuario.endereco"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" fill="outline" color="success" (click)="cadastrarUsuario()">Cadastrar Usuário</ion-button>
+      <ion-button expand="block" fill="outline" color="danger" (click)="limparFormulario()">Limpar Campos</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="usuariosCadastrados.length > 0">
+    <ion-card-header>
+      <ion-card-title>Listagem de Usuários</ion-card-title>
+    </ion-card-header>
+
+    <ion-list>
+      <ion-item *ngFor="let item of usuariosCadastrados; let i = index">
+        <ion-label>
+          <div><strong>Nome:</strong> {{ item.nome }}</div>
+          <div><strong>Tipo:</strong> {{ item.tipo }}</div>
+          <div><strong>Endereço:</strong> {{ item.endereco }}</div>
+        </ion-label>
+        <ion-button fill="clear" color="danger" slot="end" (click)="excluirUsuario(i)">Excluir</ion-button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+  <ion-card>
+    <ion-button expand="block" fill="outline" color="medium" (click)="voltarMenu()">Voltar ao Menu</ion-button>
+  </ion-card>
+</ion-content>

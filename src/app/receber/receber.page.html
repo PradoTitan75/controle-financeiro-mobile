@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Receber</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Registrar Recebimento</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label>Cliente:</ion-label>
+        <ion-input placeholder="Nome do cliente" [(ngModel)]="conta.cliente"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label>Vencimento:</ion-label>
+        <ion-input type="date" [(ngModel)]="conta.vencimento"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label>Pagamento:</ion-label>
+        <ion-input type="date" [(ngModel)]="conta.pagamento"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label>Valor:</ion-label>
+        <ion-input type="number" placeholder="Valor em R$" [(ngModel)]="conta.valor"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" fill="outline" color="success" (click)="adicionarConta()">Adicionar</ion-button>
+      <ion-button expand="block" fill="outline" color="danger" (click)="limparFormulario()">Limpar</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="contas.length > 0">
+    <ion-card-header>
+      <ion-card-title>Lista de Recebimentos</ion-card-title>
+    </ion-card-header>
+    <ion-list>
+      <ion-item *ngFor="let item of contas; let i = index">
+        <ion-label>
+          <div><strong>Cliente:</strong> {{ item.cliente }}</div>
+          <div><strong>Vencimento:</strong> {{ item.vencimento }}</div>
+          <div><strong>Pagamento:</strong> {{ item.pagamento }}</div>
+          <div><strong>Valor:</strong> R$ {{ item.valor }}</div>
+        </ion-label>
+        <ion-button fill="clear" color="danger" slot="end" (click)="excluirConta(i)">Excluir</ion-button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+  <ion-card>
+    <ion-button expand="block" fill="outline" color="medium" (click)="voltarMenu()">Voltar ao Menu</ion-button>
+  </ion-card>
+</ion-content>
